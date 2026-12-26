@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>日常待辦｜把今天整理好</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="日常待辦首頁">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>日常待辦</span>
+        </a>
+        <span class="local-note"><span class="status-dot"></span>資料保存在此裝置</span>
+      </header>
+
+      <section class="todo-card" aria-labelledby="page-title">
+        <div class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR DAY, YOUR WAY</div>
+          <h1 id="page-title">把今天，<span>整理好。</span></h1>
+          <p class="subtitle" id="today-date"></p>
+        </div>
+
+        <form class="add-form" id="todo-form" novalidate>
+          <label class="sr-only" for="todo-input">新增待辦事項</label>
+          <span class="input-plus" aria-hidden="true">＋</span>
+          <input id="todo-input" name="todo" type="text" maxlength="120" placeholder="接下來想完成什麼？" autocomplete="off" required />
+          <button class="add-button" type="submit"><span>新增</span><span aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="filters" role="group" aria-label="篩選待辦事項">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">未完成</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">已完成</button>
+          </div>
+          <button class="clear-button" id="clear-completed" type="button">清除已完成</button>
+        </div>
+
+        <ul class="todo-list" id="todo-list" aria-label="待辦事項"></ul>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <p class="empty-title">這裡還很清爽</p>
+          <p class="empty-copy">新增一件小事，開始今天的節奏。</p>
+        </div>
+
+        <footer class="list-footer">
+          <p id="task-count" aria-live="polite">目前沒有待辦事項</p>
+          <span class="footer-sparkle" aria-hidden="true">✦</span>
+        </footer>
+      </section>
+
+      <p class="page-note">一步一步來，完成一件就很棒。</p>
+    </main>
+  </body>
+</html>
